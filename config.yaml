@@ -1,0 +1,29 @@
+# Shoplifting Detection System Configuration
+
+# Model paths
+yolo_model_path: 'src/models/yolov8n.pt'
+lstm_weights_path: 'src/models/lstm_behavior.pth'
+
+# Detection parameters
+confidence_threshold: 0.5
+loitering_threshold: 15  # seconds
+concealment_distance: 80  # pixels
+sequence_length: 30  # frames for LSTM analysis
+
+# DeepSORT tracking parameters
+max_age: 50
+n_init: 3
+max_cosine_distance: 0.3
+
+# Behavioral analysis thresholds
+behavior_confidence_threshold: 0.7
+alert_cooldown: 5  # seconds between alerts for same track
+
+# Output settings
+save_alerts: true
+save_video: true
+log_level: 'INFO'
+
+# Video processing
+output_fps: 30
+output_quality: 'high'
